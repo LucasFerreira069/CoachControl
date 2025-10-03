@@ -1,0 +1,148 @@
+h1 {
+  text-align: center;
+  font-family: 'Arial Black', sans-serif;
+  margin-top: 15%;
+}
+
+.color {
+  color: rgb(9, 9, 110);
+}
+
+.botaoAluno {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+  margin-top: 6%;
+  text-decoration: none;
+  background-color: rgb(38, 38, 239);
+  padding-left: 4%;
+  padding-right: 4%;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  border-radius: 5%;
+  color: white;
+}
+
+.botaoAluno:hover {
+  background-color: rgb(30, 30, 146);
+  transition: 0.5s;
+}
+
+.botaoTreinador {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+  text-decoration: none;
+  background-color: rgb(7, 7, 29);
+  padding-left: 2%;
+  padding-right: 2%;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  border-radius: 5%;
+  color: white;
+  margin-top: 5%;
+}
+
+.botaoCadastro {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+  text-decoration: none;
+  background-color: rgb(0, 0, 0);
+  padding-left: 2%;
+  padding-right: 2%;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  border-radius: 5%;
+  color: white;
+  margin-top: 5%;
+}
+
+.botaoCadastro:hover {
+  background-color: rgb(32, 32, 80);
+  transition: 0.5s;
+}
+
+.botaotreinador:hover {
+  background-color: rgb(32, 32, 80);
+  transition: 0.5s;
+}
+
+/* Estilo padrão para telas maiores (desktop) */
+body {
+  font-size: 18px;
+  padding: 40px;
+}
+
+/* Telas médias (tablets) */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    padding: 20px;
+  }
+}
+
+/* Telas pequenas (celulares) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* Estilo do Footer Responsivo */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 15px 10px;
+  background-color: rgba(9, 9, 110, 0.9);
+  color: white;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+footer p {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* Telas médias (tablets) */
+@media (max-width: 768px) {
+  footer {
+    padding: 12px 8px;
+  }
+
+  footer p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  footer {
+    padding: 10px 5px;
+    position: fixed;
+    margin-top: 30px;
+  }
+
+  footer p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 320px) {
+  footer {
+    padding: 8px 4px;
+  }
+
+  footer p {
+    font-size: 11px;
+  }
+}

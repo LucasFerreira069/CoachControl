@@ -1,0 +1,47 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+input, button, select {
+  margin: 5px 0;
+  padding: 8px;
+}
+
+.aluno {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 6px;
+}
+
+.em-dia {
+  color: green;
+  font-weight: bold;
+}
+
+.atrasado {
+  color: red;
+  font-weight: bold;
+}
+
+.voltar{
+   position: fixed;       /* fica fixo mesmo rolando a página */
+  top: 10px;             /* distância do topo */
+  left: 10px;            /* distância da esquerda */
+  background-color: gray;
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;     /* melhor que % (mais previsível) */
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.voltar:hover{
+    background-color: rgb(147, 136, 136);
+
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset do Sistema</title>
+</head>
+<body>
+    <h1>Reset do Sistema CoachControl</h1>
+    
+    <button onclick="fazerReset()">Fazer Reset Completo</button>
+    <button onclick="criarUsuarioTeste()">Criar Usuário de Teste</button>
+    <button onclick="verificarStatus()">Verificar Status Atual</button>
+    
+    <div id="resultado" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        function fazerReset() {
+            localStorage.clear();
+            mostrarResultado('✅ Sistema resetado com sucesso!');
+        }
+
+        function criarUsuarioTeste() {
+            localStorage.clear();
+            
+            const alunoTeste = {
+                nome: "João Silva",
+                email: "joao@teste.com",
+                senha: "Teste123!",
+                dataNascimento: "1990-01-01",
+                telefone: "11999999999",
+                cpf: "12345678900",
+                genero: "Masculino",
+                id: Date.now(),
+                dataCadastro: new Date().toISOString(),
+                mensalidadePaga: false
+            };
+
+            localStorage.setItem('alunos', JSON.stringify([alunoTeste]));
+            localStorage.setItem('alunoLogado', 'joao@teste.com');
+            
+            mostrarResultado('✅ Usuário teste criado e logado!<br>Email: joao@teste.com<br>Senha: Teste123!');
+        }
+
+        function verificarStatus() {
+            const alunoLogado = localStorage.getItem('alunoLogado');
+            const alunos = JSON.parse(localStorage.getItem('alunos')) || [];
+            
+            let resultado = `<strong>Status do Sistema:</strong><br>`;
+            resultado += `Usuário logado: ${alunoLogado || 'Nenhum'}<br>`;
+            resultado += `Alunos cadastrados: ${alunos.length}<br>`;
+            
+            if (alunoLogado && alunos.length > 0) {
+                const aluno = alunos.find(a => a.email === alunoLogado);
+                resultado += `Correspondência encontrada: ${aluno ? '✅ SIM' : '❌ NÃO'}`;
+            }
+            
+            mostrarResultado(resultado);
+        }
+
+        function mostrarResultado(mensagem) {
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+
+        // Verificar status automaticamente
+        verificarStatus();
+    </script>
+</body>
+</html>

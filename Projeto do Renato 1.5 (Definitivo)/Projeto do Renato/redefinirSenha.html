@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - CoachControl</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .voltar {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .color {
+            color: rgb(9, 9, 110);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: rgb(38, 38, 239);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: rgb(30, 30, 146);
+        }
+    </style>
+</head>
+
+<body>
+    <a class="voltar" href="recusenhaaluno.html">Voltar</a>
+    <h1><span class="color">COACH</span>CONTROL</h1>
+
+    <h3>Redefinir Senha</h3>
+
+    <form id="formRedefinir">
+        <input type="password" id="novaSenha" placeholder="Nova senha" required>
+        <input type="password" id="confirmarSenha" placeholder="Confirmar nova senha" required>
+        <button type="submit" id="btnRedefinir">Redefinir Senha</button>
+    </form>
+
+    <script src="js/redefinirSenha.js"></script>
+</body>
+
+</html>

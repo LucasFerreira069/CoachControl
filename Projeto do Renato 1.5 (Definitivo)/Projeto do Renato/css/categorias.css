@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.voltar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background-color: gray;
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+form input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  width: 300px;
+}
+
+form button {
+  padding: 8px 16px;
+}
+
+.aluno {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 8px 0;
+  background-color: #f9f9f9;
+}
+
+.categoria {
+  display: inline-block;
+  background-color: #d0eaff;
+  margin: 2px 5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}

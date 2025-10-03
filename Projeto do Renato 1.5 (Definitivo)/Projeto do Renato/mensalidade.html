@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Mensalidades</title>
+  <link rel="stylesheet" href="css/mensalidade.css">
+</head>
+<body>
+    <a class="voltar" href="homepersonal.html">Voltar</a>
+    <br>
+    <br>
+    <br>
+
+  <h1>📋 Controle de Mensalidades</h1>
+  
+  <form id="formAluno">
+    <label>Nome do Aluno:</label><br>
+    <input type="text" id="nome" required><br>
+    
+    <label>Dia do Pagamento (1-31):</label><br>
+    <input type="number" id="dia" min="1" max="31" required><br>
+    
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <label>Ordenar lista:</label>
+  <select id="ordem">
+    <option value="asc">Alfabética (A → Z)</option>
+    <option value="desc">Alfabética (Z → A)</option>
+  </select>
+
+  <label>Filtrar por status:</label>
+  <select id="filtro">
+    <option value="todos">Todos</option>
+    <option value="em-dia">Em dia</option>
+    <option value="atrasado">Atrasado</option>
+  </select>
+
+  <button onclick="mostrarAlunos()">Atualizar Lista</button>
+
+  <h2>Alunos</h2>
+  <div id="listaAlunos"></div>
+
+  <script src="js/mensalidade.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Alunos por Categoria</title>
+  <link rel="stylesheet" href="css/categorias.css">
+</head>
+<body>
+  <a class="voltar" href="homepersonal.html">Voltar</a>
+
+  <h1>📋 Cadastro de Alunos por Categoria</h1>
+
+  <form id="cadastroAlunoForm">
+    <input type="text" id="nome" placeholder="Nome" required>
+    <input type="text" id="categorias" placeholder="Categorias (separadas por vírgula)" required>
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <h2>Alunos Cadastrados</h2>
+  <div id="listaAlunos"></div>
+
+  <script src="js/categorias.js" defer></script>
+</body>
+</html>

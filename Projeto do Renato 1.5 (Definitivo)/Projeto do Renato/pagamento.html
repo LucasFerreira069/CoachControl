@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - CoachControl</title>
+    <link rel="stylesheet" href="css/pagamento.css">
+</head>
+
+<body>
+    <h1><span class="color">COACH</span>CONTROL</h1>
+
+    <button id="btnVoltar" class="voltar">Voltar</button>
+
+    <div class="container">
+        <div class="plano-info">
+            <h3>Plano Premium - CoachControl</h3>
+            <p>Acesso completo a todos os recursos da plataforma</p>
+            <p class="preco">R$ 99,90/mês</p>
+        </div>
+
+        <h2>Selecione a forma de pagamento:</h2>
+
+        <div class="opcoes-pagamento">
+            <div class="opcao-pagamento" data-metodo="credito">
+                <h4>Cartão de Crédito</h4>
+                <p>Pague com cartão de crédito em até 12x</p>
+            </div>
+
+            <div class="opcao-pagamento" data-metodo="pix">
+                <h4>PIX</h4>
+                <p>Pague via PIX com desconto de 5%</p>
+            </div>
+        </div>
+
+        <!-- Formulário de Cartão de Crédito -->
+        <div id="formCredito" class="form-pagamento">
+            <h3>Dados do Cartão</h3>
+
+            <div class="form-group">
+                <label for="numeroCartao">Número do Cartão</label>
+                <input type="text" id="numeroCartao" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+
+            <div class="form-group">
+                <label for="nomeCartao">Nome no Cartão</label>
+                <input type="text" id="nomeCartao" placeholder="Como está no cartão">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="validade">Validade</label>
+                    <input type="text" id="validade" placeholder="MM/AA" maxlength="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" placeholder="123" maxlength="3">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="parcelas">Parcelas</label>
+                <select id="parcelas">
+                    <option value="1">1x de R$ 99,90</option>
+                    <option value="2">2x de R$ 49,95</option>
+                    <option value="3">3x de R$ 33,30</option>
+                    <option value="4">4x de R$ 24,98</option>
+                    <option value="6">6x de R$ 16,65</option>
+                    <option value="12">12x de R$ 8,33</option>
+                </select>
+            </div>
+
+            <button id="btnPagarCredito" class="botao-pagamento">Pagar com Cartão</button>
+        </div>
+
+
+        <div id="formPix" class="form-pagamento">
+            <h3>Pagamento via PIX</h3>
+
+            <div class="info-pix">
+                <p><strong>Desconto de 5% aplicado:</strong> De R$ 99,90 por R$ 94,90</p>
+            </div>
+
+            <div class="qrcode-pix">
+                <p><strong>Escaneie o QR Code abaixo:</strong></p>
+                <img src="img/qrcode-pix (1).png" alt="QR Code PIX" class="qrcode">
+            </div>
+
+            <div class="form-group">
+                <label for="codigoPix">Ou copie o código PIX:</label>
+                <div class="codigo-pix">
+                    00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426614174000520400005303986540594.905802BR5913COACHCONTROL6008BRASILIA62070503***6304A1B2
+                </div>
+            </div>
+
+            <div class="info-pix">
+                <p><strong>Instruções:</strong></p>
+                <ol>
+                    <li>Abra seu aplicativo bancário</li>
+                    <li>Selecione a opção PIX</li>
+                    <li>Escaneie o QR Code ou cole o código</li>
+                    <li>Confirme o pagamento de R$ 94,90</li>
+                </ol>
+            </div>
+
+            <button id="btnConfirmarPix" class="botao-pagamento">Já efetuei o PIX</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btnVoltar').addEventListener('click', function () {
+            window.location.href = 'homealuno.html';
+        });
+
+        const opcoesPagamento = document.querySelectorAll('.opcao-pagamento');
+        const formCredito = document.getElementById('formCredito');
+        const formPix = document.getElementById('formPix');
+
+        opcoesPagamento.forEach(opcao => {
+            opcao.addEventListener('click', function () {
+                opcoesPagamento.forEach(o => o.classList.remove('selecionada'));
+                this.classList.add('selecionada');
+
+                const metodo = this.getAttribute('data-metodo');
+
+                formCredito.classList.remove('ativo');
+                formPix.classList.remove('ativo');
+
+                if (metodo === 'credito') {
+                    formCredito.classList.add('ativo')
+                } else if (metodo === 'pix') {
+                    formPix.classList.add('ativo')
+                }
+            })
+        })
+
+        document.getElementById('btnPagarCredito').addEventListener('click', function () {
+            const numeroCartao = document.getElementById('numeroCartao').value;
+            const nomeCartao = document.getElementById('nomeCartao').value;
+            const validade = document.getElementById('validade').value;
+            const cvv = document.getElementById('cvv').value;
+
+            if (!numeroCartao || !nomeCartao || !validade || !cvv) {
+                alert('Por favor, preencha todos os dados do cartão!')
+                return
+            }
+
+            if (numeroCartao.replace(/\s/g, '').length !== 16) {
+                alert('Número do cartão inválido!')
+                return
+            }
+
+            if (!/^\d{2}\/\d{2}$/.test(validade)) {
+                alert('Formato de validade inválido! Use MM/AA')
+                return;
+            }
+
+            if (cvv.length !== 3) {
+                alert('CVV inválido!')
+                return;
+            }
+
+            alert('Pagamento processado com sucesso! Redirecionando...')
+            setTimeout(() => {
+                window.location.href = 'homealuno.html'
+            }, 2000)
+        })
+
+        document.getElementById('btnConfirmarPix').addEventListener('click', function () {
+            alert('Obrigado! Seu pagamento será confirmado em até 30 minutos. Você receberá um e-mail de confirmação.')
+            setTimeout(() => {
+                window.location.href = 'homealuno.html'
+            }, 2000)
+        })
+
+        document.getElementById('numeroCartao').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = value.substring(0, 19);
+        })
+
+        document.getElementById('validade').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4)
+            }
+            e.target.value = value.substring(0, 5);
+        })
+
+        document.getElementById('cvv').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3)
+        })
+    </script>
+</body>
+
+</html>
